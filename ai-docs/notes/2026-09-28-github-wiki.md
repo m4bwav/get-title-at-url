@@ -18,7 +18,7 @@ Pages: Home, Getting started, API reference, Commands, How titles are found, Rec
 
 ## Where the pages are
 
-`D:\m4bwa\Claude\Projects\Ai\get-title-at-url.wiki` (a sibling of this clone, outside this repository), branch `master`, remote `origin` = `https://github.com/m4bwav/get-title-at-url.wiki.git`. Files: `Home.md`, `Getting-Started.md`, `API-Reference.md`, `Commands.md`, `How-Titles-Are-Found.md`, `Recipes.md`, `Versions-and-Upgrading.md`, `FAQ.md`, `Development.md`, `_Sidebar.md`, `_Footer.md`. Plain markdown links between pages (`[Recipes](Recipes)`), no wikilinks, LF line endings.
+`..\get-title-at-url.wiki` (a sibling of this clone, outside this repository), branch `master`, remote `origin` = `https://github.com/m4bwav/get-title-at-url.wiki.git`. Files: `Home.md`, `Getting-Started.md`, `API-Reference.md`, `Commands.md`, `How-Titles-Are-Found.md`, `Recipes.md`, `Versions-and-Upgrading.md`, `FAQ.md`, `Development.md`, `_Sidebar.md`, `_Footer.md`. Plain markdown links between pages (`[Recipes](Recipes)`), no wikilinks, LF line endings.
 
 ## How it was published
 
@@ -26,7 +26,7 @@ The wiki feature had been switched on earlier the same day (`gh repo edit --enab
 
 ## Updating the wiki later
 
-1. `git -C D:\m4bwa\Claude\Projects\Ai\get-title-at-url.wiki pull --ff-only`, then edit the pages.
+1. `git -C ..\get-title-at-url.wiki pull --ff-only`, then edit the pages.
 2. Re-verify: copy `2026-09-28-wiki-verify.mjs` to a scratch folder outside the repository, set `VERSION` in it, `npm init -y`, `npm install get-title-at-url@<new> typescript typescript6@npm:typescript@6 undici undici7@npm:undici@7` (typescript and undici unpinned, at their current latest: the Getting started TypeScript claim and the proxy recipe depend on them, see "third update" and "fourth update" below; the output's `typescript: versions` line names both TypeScript versions), then run it with `V2=<folder>` and `V1=<folder>` pointing at scratch folders holding `get-title-at-url@2.0.0` and `@1.1.8` (without them the Versions page's old-major outputs are missing), and save its stdout as `out.txt`. Run it again on the oldest Node line in `engines` (20 for 3.x) and compare with `2026-09-28-wiki-verify.node20.out.txt` (how: "Updated 2026-09-29" below). Outputs name the fixture as `http://127.0.0.1:<port>`; the pages show it as `https://example.com/` (Home says so).
 3. Compare mechanically, not by eye: `python <wikiwright>/scripts/wikiwright.py outputs <wiki dir> out.txt` lists every output block and `//=>` value on a page that the run did not print (it maps the fixture address to `https://example.com` and ignores the port). Then diff `out.txt` with `2026-09-28-wiki-verify.out.txt` beside this note, after replacing `127.0.0.1:<digits>` with `127.0.0.1:<port>`: every difference is a behaviour change to put on the pages. Save the new output over it with the ports replaced.
 4. `python <wikiwright>/scripts/wikiwright.py check <wiki dir> --version <new>` and the everwrite checker.
@@ -66,7 +66,7 @@ Update mode again for the unchanged 3.0.0, fixing two wrong claims (wikiwright L
 
 **Script changes.** A new section "Recipes: through a proxy": a local forward proxy (absolute-form requests and CONNECT; it refuses any target but the fixture server, so nothing leaves 127.0.0.1), then for `undici` (latest) and `undici7` (`npm:undici@7`): the page's form and the old form, printed on one line with `util.inspect(..., {breakLength: Infinity})`, with what the proxy saw. A line `recipes: proxy, undici versions` prints both undici versions and `process.versions.undici`.
 
-**Runs** (scratch `C:\Users\m4bwa\AppData\Local\Temp\ww8\gt`, `get-title-at-url@3.0.0`, typescript 6.0.3, undici 8.11.2, undici7 7.30.0, 2.0.0 and 1.1.8 in their own folders, npm 11.16.0; Node 20.20.2 and 22.23.3 `node.exe` from `npx -p node@<major>` copied alone and put first on PATH):
+**Runs** (scratch `~\AppData\Local\Temp\ww8\gt`, `get-title-at-url@3.0.0`, typescript 6.0.3, undici 8.11.2, undici7 7.30.0, 2.0.0 and 1.1.8 in their own folders, npm 11.16.0; Node 20.20.2 and 22.23.3 `node.exe` from `npx -p node@<major>` copied alone and put first on PATH):
 
 - `diffout` against the saved outputs: Node 24.18.0 121 sections, 115 same, 1 changed (`requests the fixture server saw` 85 to 88), 5 added (the proxy cases); Node 20.20.2 the same shape (85 to 87; both undici 8 cases threw).
 - Node 22.23.3 against the new Node 24.18.0 output: 119 of 121 same (`installed`, Node's own undici version); not saved.
